@@ -1,0 +1,59 @@
+/* Workspace actions: controls choose, marks demonstrate, only external destinations leave. */
+.spec:before,nav a:after,nav button:after{display:none}
+.spec:hover,.returnProject:hover{color:var(--ink);text-decoration:none}
+header nav :is(a,button),header .brand,.watch,.control button,.segment button,.filmstrip button,.list button,.guideFoot a,footer a,.filmnav button{min-height:44px}
+header nav a{display:inline-flex;align-items:center}
+header .brand{display:inline-block;padding-top:8px}
+header nav :is(a,button):is(:hover,:focus-visible){color:#575958}
+header a.spec[data-hf]{flex:none}
+.inset svg{border-radius:50%;width:clamp(23px,2vw,40px);height:clamp(23px,2vw,40px);padding:.46vw;right:6%;bottom:10%;transition:transform .18s ease}
+.inset:is(:hover,:focus-visible) svg{transform:scale(1.08)}
+.choice{grid-template-columns:auto 1fr;transition:background-color .24s}
+.choice:focus-visible{outline-offset:-4px}
+.choice[aria-current=true] .glyph{color:#101112}
+.filmstrip button[aria-pressed=true] b,.list button[aria-pressed=true] b{text-decoration:none}
+.filmstrip button[aria-pressed=true],.list button[aria-pressed=true]{color:var(--lime)}
+#locate{flex:none}
+#locate .presetLabel{line-height:1.5;white-space:nowrap}
+#locate .hf-glyph svg{position:static;padding:0}
+.studyInfo{gap:20px}
+.steps button .hf-disclosure{transform:none;opacity:.8}
+.steps button .hf-disclosure path:nth-child(2){transition:transform .2s var(--hf-ease);transform-origin:center}
+.steps button[aria-pressed=true] .hf-disclosure{transform:none}
+.steps button[aria-pressed=true] .hf-disclosure path:nth-child(2){transform:scaleY(0)}
+#guide .guideFoot{gap:12px}
+#guide .guideFoot a:last-child{display:inline-flex;align-items:center;justify-content:center}
+#guide .guideFoot #replay{padding:0;flex:none}
+#guide #replay .hf-glyph svg{stroke:none;fill:currentColor}
+#guide #replay:is(:hover,:focus-visible){color:var(--ink)}
+:is(.control,.bar) button{min-width:44px}
+#zoom .zoom{transition:background .24s,transform .24s}
+#zoom:hover .zoom{transform:scale(1.08)}
+@media(max-width:850px){
+ header a.spec[data-hf]{display:none}
+ #guide .eyebrow .returnProject{font-size:13px}
+}
+@media(max-width:680px){
+ header a.brand{padding-top:11px}
+ .inset{min-height:44px}.inset svg{padding:4px}
+ .choice{grid-template-columns:1fr}
+ .choice .glyph{width:14vw}
+ .choice .heroPoint{r:6.4px}
+ #compare .control{gap:6px}
+ #compare .control button{height:44px;min-width:44px}
+ #compare .studyInfo{gap:10px}
+ .steps button[aria-pressed=true],.steps button{border-bottom:0}
+ .steps button[aria-pressed=true]{background:#e6e7e4}
+ #guide .guideFoot{flex-wrap:wrap}
+ #guide .guideFoot #replay{font-size:13px}
+ #guide .guideFoot a:last-child{font-size:13px;padding:0 1em}
+ #guide .tabs button{min-height:52px}
+}
+@media(max-width:375px){
+ #guide .guideFoot a:last-child{padding:0 .75em;gap:.32em;font-size:12px}
+ #guide .guideFoot #replay{font-size:12px;gap:.35em}
+ #guide .guideFoot{gap:6px}
+ #guide .eyebrow .returnProject{font-size:12px}
+ #compare .control button{min-width:44px}
+}
+@media(prefers-reduced-motion:reduce){.steps button .hf-disclosure path:nth-child(2),#zoom .zoom,.inset svg,.choice{transition:none}}

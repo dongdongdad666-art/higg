@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#f6f6f3"><link rel="icon" href="data:,">
+ <title>MOVE THE FRAME — 一件银饰，三种运镜 · Higgsfield DoP 非官方概念专题</title>
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="../actions.css"><link rel="stylesheet" href="controls.css">
+ <script defer src="../actions.js"></script>
+ <script src="tracks.js" defer></script>
+ <script src="site.js" defer></script>
+<script src="../clips.js"></script></head>
+<body id="top">
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="ext" viewBox="0 0 24 24"><path d="M9 4H4V20H20V15 M13 3H21V11 M21 3L10 14"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24"><path d="M12 23V2M2 12 12 2l10 10"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M5 2v20l17-10z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="resetI" viewBox="0 0 24 24"><path d="M5 7a9 9 0 1 1-1.5 8M4 2v6h7"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M3 3 21 21M3 21 21 3"/></symbol>
+ <symbol id="full" viewBox="0 0 24 24"><path d="M3 10V3h7M14 3h7v7M3 14v7h7M14 21h7v-7"/></symbol>
+</svg>
+<header>
+ <a href="#top" class="brand">Higgsfield <small>DoP</small></a>
+ <nav><a href="#compare">运镜对照</a><a href="#guide">操作指南</a><button data-film="0">看短片 <svg><use href="#play"/></svg></button></nav>
+ <a class="spec" data-hf="back" href="../index.html#camera">返回项目</a>
+</header>
+<main>
+ <section class="cover" aria-labelledby="headline">
+  <div class="lockup">
+   <h1 id="headline" aria-label="MOVE THE FRAME">
+    <span>MOVE</span>
+    <span>THE<a class="inset" href="#compare" aria-label="展开三维运镜预演">
+      <video muted playsinline preload="none" aria-hidden="true"></video>
+      <img data-file="optics/02-mid.webp" alt="柔光棚里，银雕两端错开的开口">
+      <svg aria-hidden="true"><use href="#play"/></svg>
+    </a></span>
+    <span>FR<i class="kern">A</i>ME</span>
+   </h1>
+   <div class="pitch">
+    <div><h2>一件银饰，三种运镜</h2><p>图生视频，先选想拍的那一面。</p></div>
+    <button class="watch" data-film="0" aria-label="播放 24 秒概念片"><svg><use href="#play"/></svg> <b>看主片</b> <em>00:24</em></button>
+   </div>
+  </div>
+  <figure class="muse">
+   <img data-file="assets/finish.png" alt="模特佩戴银色耳饰的时装肖像" fetchpriority="high">
+   <figcaption><span class="cursor"></span>CAMERA CONTROLS</figcaption>
+  </figure>
+  <div class="selector" id="choices" aria-label="选择镜头，联动三维预演和操作指南"></div>
+  <div class="introNote">运镜为三维预演 · 非 Higgsfield 生成</div>
+ </section>
+ <section id="compare" class="stage" aria-labelledby="study" tabindex="-1">
+  <div class="eyebrow"><span>01 / CAMERA STUDY</span><span>05 SEC &nbsp;·&nbsp; 24 FPS</span></div>
+  <div class="row">
+   <div><h2 id="study">你想拍出什么？</h2><p>同一件银雕，同一张首帧。柔光棚里的三维预演只移动相机，便于比较镜头。<br>预演与成片采用本地三维场景，未用 Higgsfield 生成。</p></div>
+   <div class="segment" aria-label="预演视图"><button id="solo"><i></i> 单镜预演</button><button id="all"><i></i> 三屏同步</button></div>
+  </div>
+  <div class="stagebody">
+   <div class="filmstrips"></div>
+   <div class="list"></div>
+   <div class="control">
+    <button id="toggle"><svg><use href="#play"/></svg><span>播放</span></button>
+    <button id="reset" aria-label="回到起点"><svg><use href="#resetI"/></svg></button>
+    <div class="timeline"><div class="marks" aria-hidden="true"></div><input id="scrub" type="range" value="119" min="0" step="1" max="119" aria-label="逐帧查看机位变化"></div>
+    <output id="position" for="scrub"></output>
+   </div>
+  </div>
+  <div class="studyInfo" data-hf-dark>
+   <p id="help">同一起点，分别选镜头。拖动时间尺，亮点标出当前机位。</p>
+   <a href="#guide" id="locate" data-hf="path" data-shot-id="1" data-hf-small><span class="presetLabel">查看预设位置</span></a>
+  </div>
+ </section>
+ <section id="guide" aria-labelledby="work" tabindex="-1">
+  <div class="eyebrow"><span>02 / WORKSPACE</span><a class="returnProject" data-hf="back" href="../index.html#camera">返回项目运镜对照</a></div>
+  <div class="row">
+   <div><h2 id="work">在哪里选镜头？</h2><p>视频　/　Higgsfield Standard　/　预设</p></div>
+   <div class="tabs" role="group" aria-label="选择操作讲解"></div>
+  </div>
+  <div class="explainer">
+   <div class="proofWrap">
+    <button id="zoom" aria-label="查看完整工作台截图" aria-haspopup="dialog">
+     <span class="proofCanvas"><img id="proof" width="1280" height="720" alt="Higgsfield 中文工作台"><span class="outline"></span></span>
+     <span class="zoom"><svg><use href="#full"/></svg></span>
+    </button>
+    <p>公开界面截图，荧光框为后期标注。未登录，未提交生成。</p>
+   </div>
+   <div class="steps" id="guideSteps" aria-live="polite">
+    <button data-step="0"><em>01</em><span>添加首帧</span><svg aria-hidden="true" class="hf-disclosure" viewBox="0 0 20 20"><path d="M2 10H18"/><path d="M10 2V18"/></svg></button>
+    <div class="detail"><h3></h3><p></p></div>
+    <button data-step="1"><em>02</em><span>选分组</span><svg aria-hidden="true" class="hf-disclosure" viewBox="0 0 20 20"><path d="M2 10H18"/><path d="M10 2V18"/></svg></button>
+    <div class="detail"><h3></h3><p></p></div>
+    <button data-step="2"><em>03</em><span>找预设</span><svg aria-hidden="true" class="hf-disclosure" viewBox="0 0 20 20"><path d="M2 10H18"/><path d="M10 2V18"/></svg></button>
+    <div class="detail"><h3></h3><p></p></div>
+    <button data-step="3"><em>04</em><span>写描述</span><svg aria-hidden="true" class="hf-disclosure" viewBox="0 0 20 20"><path d="M2 10H18"/><path d="M10 2V18"/></svg></button>
+    <div class="detail"><h3></h3><p></p></div>
+   </div>
+  </div>
+  <div class="guideFoot"><a id="replay" data-hf="video" data-hf-small href="#compare"><span class="replayLabel">回看当前预演</span></a>
+   <a href="https://higgsfield.ai/zh/ai/video?model=higgsfield&amp;select=preset&amp;for=motion" target="_blank" rel="noopener noreferrer">前往 Higgsfield <svg><use href="#ext"/></svg></a>
+  </div>
+ </section>
+ <section class="end" id="filmhouse" aria-labelledby="films">
+  <img data-file="optics/hero.webp" alt="柔光棚中的银饰装置">
+  <div class="credits">
+   <div class="eyebrow">03 / CAMPAIGN FILMS</div>
+   <h2 id="films">MOVE THE<br>FRAME</h2>
+   <p class="edition">柔光棚成片 · 横版主片与竖版短片</p>
+   <div class="filmnav">
+    <button data-film="0"><svg><use href="#play"/></svg>横版主片 <em>00:24</em></button>
+    <button data-film="1"><svg><use href="#play"/></svg>竖版短片 <em>00:15</em></button>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>
+ <p><b>MOVE THE FRAME</b><span>个人概念作品 · <a href="../index.html#camera">返回项目主页</a></span></p>
+ <a href="#top">回到顶部 <svg><use href="#up"/></svg></a>
+</footer>
+<dialog id="detail" aria-labelledby="caption">
+ <div class="bar"><strong id="caption"></strong><button class="dismiss" aria-label="关闭截图"><svg><use href="#close"/></svg></button></div>
+ <div id="scroller"><div class="big"><img id="enlarged" alt=""><span class="outline"></span></div></div>
+</dialog>
+<dialog id="film" aria-label="播放柔光棚概念片">
+ <div class="bar"><div><button data-film="0">横版 00:24</button><button data-film="1">竖版 00:15</button></div><button class="dismiss" aria-label="关闭播放窗口"><svg><use href="#close"/></svg></button></div>
+ <video id="player" playsinline controls aria-label="概念宣传片"></video>
+ <p id="warning" hidden>无法播放影片，请用支持 H.264 的浏览器打开。</p>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101113">
+<title>Move the Frame · 21 章展厅版设计档案 | Higgsfield DoP</title>
+<meta name="description" content="从一张时装人像到三种运镜。查看银饰建模、工作台演示、动态字标、三镜拟音、声画对照与渠道延展。独立概念作品。">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="listen.css">
+<script src="../clips.js"></script>
+</head>
+<body>
+<a href="#p1" class="skip">跳到正文</a>
+<nav aria-label="案例阅读">
+ <div class="bar">
+  <a class="home" href="../index.html#all" aria-label="回到项目主页的作品清单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>项目主页</span></a>
+  <div class="pager">
+   <button id="prev" type="button" aria-label="上一章"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+   <label class="choose"><select aria-label="选择章节"></select><svg viewBox="0 0 24 24"><path d="m5 8 7 7 7-7"/></svg></label>
+   <button id="next" type="button" aria-label="下一章"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <div class="shortcuts">
+   <a class="extra" href="../site/index.html">交互专题 ↗</a>
+   <button type="button" data-play="film-30" aria-label="播放 30 秒展厅版主片"><svg viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></svg><span>主片</span></button>
+   <button type="button" data-listen="3" aria-label="试听三种运镜音效"><svg viewBox="0 0 24 24"><path d="M3 17v-5a9 9 0 1 1 18 0v5M3 13h4v7H5q-2 0-2-2zM21 13h-4v7h2q2 0 2-2z"/></svg><span>音效</span></button>
+  </div>
+ </div>
+ <div class="progress" aria-hidden="true"><i></i></div>
+</nav>
+<main></main>
+<noscript>请启用 JavaScript 查看 21 章案例，或<a href="../index.html#all">返回作品清单</a>。</noscript>
+<footer><div><a href="../index.html#all">← 返回作品清单</a><a href="#p1">回到封面 ↑</a></div></footer>
+<dialog id="filmPanel" aria-labelledby="filmName">
+ <div class="tools"><strong id="filmName">主片</strong><button type="button" id="close" autofocus>关闭 ×</button></div>
+ <video controls playsinline preload="none"></video>
+</dialog>
+<dialog id="zoomPanel" aria-label="查看整图">
+ <div class="tools"><strong id="caption"></strong><button type="button" id="closeZoom" autofocus>关闭 ×</button></div>
+ <div id="zoomNote">双击放大 · 拖动查看</div>
+ <div class="stage" tabindex="0" aria-label="双击放大，可拖动或用双指缩放"><div class="plane"></div></div>
+ <div class="zoomTools">
+  <button type="button" id="out" aria-label="缩小">−</button><button type="button" id="fit" aria-label="恢复整图">整图</button><button type="button" id="in" aria-label="放大">＋</button>
+  <output id="level">100%</output>
+ </div>
+</dialog>
+<script src="../research/sources.js"></script>
+<script src="paths.js"></script>
+<script src="field-data.js"></script>
+<script src="pages.js"></script>
+<script src="reader.js"></script>
+<script src="listen.js"></script>
+</body>
+</html>

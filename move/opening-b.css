@@ -1,0 +1,30 @@
+/* B keeps the edition line on the page from first paint. Only the typography below it enters. */
+html.prepareTitle #opening .photoText .project span{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ html.nativeTitle #opening .photoText :is(.project span,.brief h2){animation:none}
+ html.nativeTitle .lock [clip-path="url(#brandRow0)"]>.word42{animation:mtLift 1.12s .025s cubic-bezier(.32,0,.14,1) backwards}
+ html.nativeTitle .lock [clip-path="url(#brandRow2)"]>.word42{animation:mtDrop .86s .37s cubic-bezier(.37,0,.63,1) backwards}
+ html.nativeTitle #opening .titleRule{animation:ruleB .68s .105s ease-in-out backwards;stroke-dasharray:1 1}
+ html.nativeTitle #opening .lock text{animation:italicB .6s .645s ease-out backwards}
+ html.nativeTitle #opening #heroPaths{animation:fadeB .75s .91s ease-out backwards}
+ html.nativeTitle #opening .brief h2>span:first-child>span{animation:objectB .57s 1.47s cubic-bezier(.22,.68,.26,1) backwards}
+ html.nativeTitle #opening .brief h2>span:last-child>span{animation:moveB .56s 1.74s ease-out backwards}
+ html.nativeTitle #opening .brief p{animation:copyB .54s 1.9s ease-out backwards}
+ html.nativeTitle #opening .leadBtns{animation:fadeB .43s 1.99s ease-out backwards}
+}
+@media(max-width:740px) and (prefers-reduced-motion:no-preference){
+ html.nativeTitle #opening .wordPhone>span>span:first-child{animation:mobileB .92s .025s cubic-bezier(.32,0,.14,1) backwards}
+ html.nativeTitle #opening .wordPhone>span>span:last-child{animation:mobileB .71s .225s ease-in-out backwards}
+ html.nativeTitle #opening .wordPhone i{animation:italicB .53s .45s ease-out backwards}
+ html.nativeTitle #opening .brief h2>span:first-child>span{animation-duration:.46s;animation-delay:1.09s}
+ html.nativeTitle #opening .brief h2>span:last-child>span{animation-duration:.43s;animation-delay:1.30s}
+ html.nativeTitle #opening .brief p{animation-duration:.46s;animation-delay:1.5s}
+ html.nativeTitle #opening .leadBtns{animation-duration:.36s;animation-delay:1.58s}
+}
+@keyframes mobileB{from{transform:translateY(106%)}}
+@keyframes objectB{from{transform:translateY(37%);opacity:0}}
+@keyframes moveB{from{transform:translateY(14%);opacity:0}}
+@keyframes copyB{from{transform:translateY(4px);opacity:0}}
+@keyframes italicB{from{transform:translateX(-8px);opacity:0}}
+@keyframes ruleB{from{stroke-dashoffset:1}}
+@keyframes fadeB{from{opacity:0}}

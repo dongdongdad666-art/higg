@@ -1,0 +1,179 @@
+/* MOVE THE FRAME   /   V4.2
+   Only the cast is locally sticky. The rest of the document scrolls natively. */
+:root{--story-ease:cubic-bezier(.18,.74,.24,1);--story-gap:clamp(55px,6.5vw,126px)}
+html[data-motion=off]{scroll-behavior:auto}
+#mtMotion{height:44px;min-width:44px;display:inline-flex;justify-content:center;align-items:center;gap:7px;white-space:nowrap;font-size:14px;font-weight:600}
+#mtMotion:disabled{cursor:default;color:#535455}
+#mtMotion svg{width:21px;height:21px}
+#mtMotion[aria-pressed=true] .stopIcon,#mtMotion[aria-pressed=false] .flowIcon{display:none}
+#mtMotion[aria-pressed=false] svg{color:#616366}
+#mtMotion:hover:not(:disabled){color:#565956}
+#bar .tools{gap:clamp(14px,1.25vw,25px)}
+#menu{gap:clamp(14px,1.6vw,32px)}
+@media(min-width:941px) and (max-width:1190px){
+ #bar{padding-inline:2.8vw}
+ #menu{gap:1.28vw}
+ #mtMotion span{display:none}
+ #bar .tools{gap:8px}
+}
+@media(max-width:740px){
+ #bar{padding-inline:4vw}
+ #bar .tools{gap:9px}
+ #mtMotion span{display:inline}
+ #bar .visit{padding-inline:14px}
+}
+@media(max-width:454px){#bar .signature span{display:none}#bar .tools{gap:6px}}
+@media(max-width:360px){#bar .tools{gap:2px}#bar .visit{font-size:13px;padding-inline:11px}#bar .signature i{font-size:26px}#mtMotion svg{display:none}}
+/* The logotype is inked inside three SVG apertures. Text sits at its final line height throughout. */
+.photoText,.hotspot,.portrait picture img,.hotspot:after{animation:none}
+.findEar{position:absolute;top:36.8%;left:83.5%;transform:translate(-50%,-50%);width:15%;height:26%;color:var(--acid);opacity:0;pointer-events:none}
+.findEar i{position:absolute;width:clamp(9px,1.2vw,23px);aspect-ratio:1;border:2px solid currentColor}
+.findEar i:nth-child(1){top:0;left:0;border-width:2px 0 0 2px}
+.findEar i:nth-child(2){top:0;right:0;border-width:2px 2px 0 0}
+.findEar i:nth-child(3){bottom:0;left:0;border-width:0 0 2px 2px}
+.findEar i:nth-child(4){bottom:0;right:0;border-width:0 2px 2px 0}
+/* The project mark and the portrait stay visible during the first paint. */
+.wordPhone>span>*,.brief h2>span,.brief h2>span>span{display:inline-block;vertical-align:top}
+.brief h2>span{overflow:hidden;overflow:clip;padding-block:.07em;margin-block:-.07em}
+.wordPhone>span>i{vertical-align:baseline}
+html.prepareTitle .photoText :is(.word42,.wordPhone>span,.project span,.brief h2,.brief p,.leadBtns){opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ html.nativeTitle .photoText :is(.project span,.brief h2,.brief p,.leadBtns,.wordPhone>span>*,.titleRule,#heroPaths,.lock text){animation:mtFirstRead .5s cubic-bezier(.2,.72,.2,1) backwards}
+ html.nativeTitle .lock [clip-path="url(#brandRow0)"]>.word42{animation:mtLift .81s cubic-bezier(.65,0,.27,1) backwards}
+ html.nativeTitle .lock [clip-path="url(#brandRow2)"]>.word42{animation:mtDrop .81s .11s cubic-bezier(.65,0,.27,1) backwards}
+ html.nativeTitle .photoText :is(.lock text,.wordPhone>span>i){animation-delay:.18s}
+ html.nativeTitle .photoText :is(#heroPaths,.wordPhone>span>span:last-child){animation-delay:.28s}
+ html.nativeTitle .photoText .brief h2{animation-delay:.43s}
+ html.nativeTitle .photoText .brief p{animation-delay:.56s}
+ html.nativeTitle .photoText .leadBtns{animation-delay:.66s}
+}
+@keyframes mtLift{from{transform:translateY(148px)}}
+@keyframes mtDrop{from{transform:translateY(-145px)}}
+@keyframes mtFirstRead{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+#sculpture.manual .stillNote{min-height:2em;align-items:center}
+#sculpture:not(.live) #scrollStudy{display:none}
+.wordPhone,.line42{overflow:hidden;overflow:clip}
+.wordPhone>span{display:block;padding-bottom:.07em}
+.line42{display:block;padding:.055em .08em .09em .04em;margin:-.055em -.08em -.09em -.04em}
+.line42>span{display:block;line-height:inherit}
+:root[data-motion=on] .line42.running>span{will-change:transform}
+#vision{padding-bottom:0}
+#vision .visuals{margin-bottom:var(--story-gap)}
+#sculpture{--cast-top:calc(var(--bar) + 5svh);--travel:0px;position:relative;padding-block:var(--story-gap);isolation:isolate}
+#sculpture.live:not(.manual) .castRail:after{content:"";display:block;height:var(--travel)}
+#sculpture .castRail{position:relative}
+#sculpture .shape{margin-top:0;position:relative;gap:5%;grid-template-columns:minmax(0,31fr) minmax(0,64fr);align-items:center}
+#sculpture .shapeCopy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+#sculpture .shapeCopy h3{font-size:clamp(37px,4.35vw,82px);line-height:1.13;letter-spacing:-.052em}
+#sculpture .shapeCopy .kicker{font-size:clamp(13px,1vw,17px)}
+#sculpture .shapeCopy p{letter-spacing:.003em;line-height:1.69;margin:1.15em 0 0;max-width:23em;font-size:clamp(15px,1.18vw,22px)}
+#sculpture .shapeCopy .studioNotes{font-size:clamp(14px,1.05vw,19px);margin:.73em 0 0;color:#b4b6b5}
+#sculpture .shapeCopy a[data-hf]{margin:1.7em 0 0}
+.arcReadout{display:none}
+#sculpture.live .arcReadout{display:flex;align-items:center;gap:clamp(14px,1.25vw,25px);margin-top:clamp(18px,2.4vw,49px)}
+.arcReadout svg{width:clamp(70px,6vw,105px);overflow:visible}
+.arcReadout div{display:grid;grid-template-columns:auto 3.15em;gap:.5em;align-items:baseline}
+.arcReadout b{font-size:clamp(22px,2vw,38px);font-weight:700;line-height:1;letter-spacing:-.055em}
+.arcReadout em{color:var(--acid);font-size:clamp(16px,1.36vw,24px);font-variant-numeric:tabular-nums}
+.casting{width:100%;min-width:0;align-self:center}
+#modelView{isolation:isolate;overflow:hidden;position:relative;cursor:zoom-in;touch-action:manipulation}
+#modelView>img{display:block;object-fit:cover}
+#modelView .exposure,#modelView .castWire,#modelView .castCut,#modelView .castMetal,#modelView canvas,#modelView .seam{position:absolute;display:block;inset:0;width:100%;height:100%;pointer-events:none}
+#modelView .castWire{background-size:cover;background-position:center}
+#modelView .castCut{overflow:hidden;transform:translateX(-100%)}
+#modelView .castMetal{transform:translateX(100%);background-size:cover;background-position:center}
+#modelView .seam{border-right:2px solid var(--acid);transform:translateX(-100%);opacity:0}
+#modelView .expandCast{position:absolute;bottom:4%;right:2.3%;padding:9px;background:#101112d6;color:white;border-radius:50%;transition:background .2s,color .2s}
+#modelView .expandCast svg{width:18px;height:18px}
+#modelView:is(:focus-visible,:hover) .expandCast{background:var(--acid);color:var(--ink)}
+#sculpture .castMeter{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;margin:clamp(14px,1vw,22px) 0 9px;position:relative;padding-bottom:16px;border-bottom:1px solid #4a4b4c;font-size:clamp(14px,1.1vw,20px)}
+.castMeter .states{display:flex;align-items:center;gap:clamp(13px,1.5vw,29px)}
+.castMeter .states span{display:inline-flex;align-items:center;gap:.53em;color:#acafaf}
+.castMeter .states span:before{content:"";width:6px;height:6px;display:block;border-radius:100%;background:#757575}
+.castMeter .states .on{color:var(--paper)}
+.castMeter .states .on:before{background:var(--acid)}
+.castMeter em{color:#c6c8c8;font-size:clamp(12px,.95vw,17px)}
+.castMeter i{position:absolute;height:2px;inset:auto 0 -1px;background:var(--acid);transform-origin:0 center;transform:scaleX(0)}
+#vision .casting .stageTabs{display:flex;align-items:center;border:none;margin-top:12px;background:#202123;gap:1px;box-shadow:none}
+#vision .casting .stageTabs button{flex:1 1 0;flex-basis:0;min-height:46px;display:flex;align-items:center;justify-content:center;padding:.78em .19em;background:transparent;color:#c6c8c8;line-height:1.2;font-size:clamp(14px,1.05vw,19px);font-weight:500;white-space:nowrap}
+#vision .casting .stageTabs button:before{display:none}
+#vision .casting .stageTabs button:focus-visible{outline-offset:-3px}
+#vision .casting .stageTabs button:hover{background:#343537;color:white}
+#vision .casting .stageTabs button[aria-pressed=true]{background:#f0f0ee;color:var(--ink);font-weight:bold}
+#vision .casting .stageTabs #scrollStudy[aria-pressed=true]{background:var(--acid)}
+#sculpture.manual .castMeter .states,#sculpture.manual .castMeter i{display:none}
+#sculpture.manual .castMeter:before{content:attr(data-state);font-weight:600}
+#sculpture.manual .arcReadout{visibility:hidden}
+#sculpture .stillNote{color:#b5b5b5;font:clamp(13px,1vw,18px)/1.4 var(--num);display:none}
+#sculpture.manual .stillNote{display:flex;align-items:center}
+#sculpture.manual .arcReadout .stillNote{visibility:visible;color:var(--acid)}
+#sculpture.manual .arcReadout>svg,#sculpture.manual .arcReadout>div{display:none}
+@media(min-width:941px) and (min-height:660px) and (max-aspect-ratio:19/10){
+ :root[data-motion=on] #sculpture:not(.short){--travel:clamp(385px,64svh,800px);--cast-top:calc(var(--bar) + max(2svh, (100svh - var(--bar) - min(32.4vw,562px) - 100px)/2))}
+ :root[data-motion=on] #sculpture.live:not(.short):not(.manual) .shape{position:sticky;top:var(--cast-top)}
+}
+@media(max-width:940px){
+ #sculpture .shape{display:flex;flex-direction:column;gap:23px;align-items:stretch}
+ #sculpture .shapeCopy{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:end}
+ #sculpture .shapeCopy .kicker{grid-column:1/-1;margin:0}
+ #sculpture .shapeCopy h3{font-size:clamp(34px,5vw,46px);margin:0;grid-column:1}
+ #sculpture .shapeCopy h3 br{display:block}
+ #sculpture .shapeCopy p{grid-column:1/-1;grid-row:3;margin:0;max-width:36em}
+ #sculpture .shapeCopy .studioNotes{grid-row:4;margin:0;max-width:100%;font-size:14px}
+ #sculpture.live .shapeCopy .studioNotes{display:none}
+ #sculpture .shapeCopy a[data-hf]{margin:0;grid-row:2;grid-column:2;align-self:center;justify-self:end}
+ #sculpture.live .shapeCopy a[data-hf]{grid-row:4;grid-column:1/-1;justify-self:start}
+ #sculpture.live .arcReadout{grid-column:2;grid-row:2;gap:12px;align-self:end;min-height:45px;margin-top:0;padding-bottom:4px}
+ .arcReadout svg{width:64px}.arcReadout div{display:flex;align-items:baseline;gap:12px}
+ .arcReadout b{font-size:21px}.arcReadout em{min-width:2.8em}
+ #sculpture .castMeter{padding-bottom:12px;gap:8px}
+}
+@media(max-width:640px){
+ #sculpture .shape{gap:17px}
+ #sculpture .shapeCopy{gap:12px 8px}
+ #sculpture .shapeCopy h3{font-size:clamp(29px,8.4vw,45px)}
+ #sculpture .shapeCopy p{font-size:15px}
+ #sculpture .shapeCopy a[data-hf],#sculpture.live .shapeCopy a[data-hf]{grid-column:1/-1;grid-row:5;justify-self:start;font-size:14px;min-height:44px}
+ #sculpture.live .shapeCopy a[data-hf]{grid-row:4}
+ #sculpture .shapeCopy .kicker{font-size:12px}
+ #sculpture.live .arcReadout{gap:9px;align-self:center}
+ .arcReadout svg{width:clamp(42px,11.6vw,68px)}
+ .arcReadout div{flex-direction:column;gap:2px}.arcReadout b{font-size:17px}.arcReadout em{font-size:15px}
+ #modelView{width:100vw;margin-left:calc(-1 * var(--pad))}
+ #modelView .expandCast{right:4%;bottom:6%;padding:7px}
+ #vision .casting .stageTabs button{font-size:clamp(12px,3.48vw,15px)}
+ #sculpture .castMeter{font-size:13px}.castMeter em{font-size:11px}
+ .castMeter .states{gap:11px}.castMeter .states span{gap:5px}
+}
+@media(max-width:370px){.arcReadout svg{width:39px}.arcReadout b{font-size:16px}#sculpture .shapeCopy p{font-size:14px}.castMeter .states{gap:8px}}
+@media(max-width:940px) and (min-height:680px){
+ :root[data-motion=on] #sculpture:not(.short){--travel:clamp(180px,34svh,390px);--cast-top:calc(var(--bar) + 3.8svh)}
+ :root[data-motion=on] #sculpture.live:not(.short):not(.manual) .shape{position:sticky;top:var(--cast-top)}
+}
+#teasers{padding-top:clamp(36px,4.2vw,82px);margin-top:clamp(32px,5vw,94px);border-top:1px solid #10111238;display:grid;grid-template-columns:28% 67%;gap:5%;align-items:center}
+.printCopy h3{font-size:clamp(32px,3.65vw,67px);line-height:1.16;font-weight:bold;letter-spacing:-.053em}
+.printCopy p{color:var(--copy);font-size:clamp(15px,1.18vw,22px);line-height:1.72;max-width:20em;margin:1.2em 0 1.4em}
+.prints42{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.24vw,24px)}
+.prints42 button{display:block;width:100%;min-width:0;position:relative;aspect-ratio:9/16;isolation:isolate;cursor:zoom-in}
+.prints42 button:nth-child(2){z-index:1}
+.prints42 button span{display:block;pointer-events:none;transform-origin:50% 82%}
+.prints42 button img{display:block;width:100%;height:auto}
+.prints42 button:is(:hover,:focus-visible) img{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:940px){
+ #teasers{grid-template-columns:minmax(0,1fr);gap:28px}
+ .printCopy{display:grid;grid-template-columns:1fr auto;gap:12px 20px;align-items:center}
+ .printCopy :is(.kicker,p){grid-column:1/-1;margin:0;max-width:100%}
+ .printCopy [data-hf]{grid-row:2;grid-column:2}
+ .printCopy br{display:none}
+ #teasers .prints42{gap:2.5vw}
+}
+@media(max-width:680px){
+ .printCopy{display:block}
+ .printCopy .kicker{margin-bottom:14px}
+ .printCopy h3{font-size:clamp(27px,7.5vw,44px)}
+ .printCopy p{margin:12px 0}
+ #teasers .prints42{gap:2vw}
+ #teasers .printCopy [data-hf=stack]{margin-left:3px}
+}
+@media(prefers-reduced-motion:reduce){#sculpture .shape{position:relative;top:auto}#sculpture{--travel:0px}}
+

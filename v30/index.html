@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f8f6">
+<title>Move the Frame — Higgsfield DoP  / IJane · 独立概念设计</title>
+<meta name="description" content="一件银饰，三种运镜。为 Higgsfield DoP 构想的品牌视觉、交互专题与产品短片。查看镜头同步预演，试听运镜拟音，了解视觉和剪辑决策。">
+<meta property="og:title" content="Move the Frame · 一件银饰，三种运镜">
+<meta property="og:description" content="IJane 作品集 / Higgsfield DoP 独立概念设计">
+<meta property="og:image" content="https://move-the-frame.dongdongdad666.chatgpt.site/artwork/01-Move.webp">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="cover.css">
+<link rel="stylesheet" href="case/listen.css">
+<link rel="stylesheet" href="acoustic.css">
+</head>
+<body id="top">
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="play" viewBox="0 0 16 18"><path d="M1 1 15 9 1 17Z" fill="currentColor"/></symbol>
+<symbol id="cross" viewBox="0 0 20 20"><path d="M2 2 18 18M2 18 18 2" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="headphones" viewBox="0 0 24 24"><path d="M3 17v-5a9 9 0 0 1 18 0v5M3 14h4v7H5a2 2 0 0 1-2-2zm18 0h-4v7h2a2 2 0 0 0 2-2z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol></svg>
+<a class="skip" href="#camera">跳到运镜演示</a>
+<header id="bar">
+ <a class="signature" href="https://portfolio.szydym.com/" aria-label="返回 IJane 总作品集"><i>IJane</i><span>作品集</span></a>
+ <nav id="menu" aria-label="项目目录"><a href="#film">主片</a><a href="#camera">运镜演示</a><a href="#vision">艺术指导</a><a href="#sound">声音设计</a><a href="#edit">剪辑迭代</a><a href="#system">组件复用</a><a href="#all">作品清单</a></nav>
+ <div class="tools"><a class="visit" target="_blank" rel="noopener" href="site/index.html">体验交互专题</a><button id="menuOpen" aria-expanded="false" aria-controls="menu">目录</button></div>
+ <span class="reading"></span>
+</header>
+<main>
+<section id="opening" aria-label="项目封面">
+ <div class="portrait"><picture><source media="(max-width:740px)" srcset="assets/compact.webp"><img fetchpriority="high" src="assets/finish.webp" alt="黑衣短发模特转向左侧，银质耳夹折出两道高光。"></picture>
+ <div class="photoText">
+ <div class="project"><b>Higgsfield <small>DoP</small></b><span>AI 图生视频 · 独立概念</span></div>
+ <h1 aria-label="Move the Frame"><svg class="lock" aria-hidden="true" viewBox="0 -2 578 369" fill="currentColor">
+ <path d="M1 136V1H54L81 80L108 1H160V136H122V56L95 136H67L40 56V136Z"/>
+ <path fill-rule="evenodd" d="M244 -1C287 -1 317 24 317 68C317 113 286 139 244 139C199 139 170 112 170 68C170 25 198 -1 244 -1M244 33C224 33 213 46 213 68C213 91 224 105 244 105C263 105 274 92 274 68C274 46 263 33 244 33"/>
+ <path d="M310 1H356L385 90L414 1H459L409 136H360Z M465 1H576V32H505V52H569V82H505V105H577V136H465Z"/>
+ <path d="M1 184H181" stroke="currentColor" stroke-width="3"/>
+ <g id="heroPaths"></g>
+ <text x="202" y="216" font-size="105" font-style="italic" font-family="Times New Roman,serif" letter-spacing="-4" textLength="146" lengthAdjust="spacingAndGlyphs">the</text>
+ <path d="M1 365V232H94V263H38V288H89V318H38V365Z"/>
+ <path transform="translate(6 0) scale(.94 1)" fill-rule="evenodd" d="M103 365V232H163C194 232 214 246 214 276C214 294 206 307 191 314L220 365H179L154 320H140V365ZM140 262V290H160C182 290 182 262 160 262Z"/>
+ <path transform="translate(15 0) scale(.94 1)" fill-rule="evenodd" d="M214 365L259 232H303L349 365H309L302 341H259L252 365ZM268 312H293L281 269Z"/>
+ <path d="M353 365V232H397L420 307L443 232H487V365H454V287L432 365H408L386 287V365Z" transform="translate(3 0) scale(.98 1)"/>
+ <path d="M488 232H577V262H522V283H572V313H522V335H577V365H488Z"/>
+ </svg>
+ <span>MOVE <i>the</i> FRAME</span></h1>
+ <div class="brief">
+ <h2>一件银饰，三种运镜。</h2>
+ <p>用同一张首帧，比较三种 AI 运镜预设。</p>
+ <div class="leadBtns"><button class="action" data-movie="film-30"><svg><use href="#play"/></svg>播放主片 <em>00:30</em></button><a class="line" href="#camera">同步对照三镜</a></div>
+ </div>
+ </div>
+ <button class="hotspot" aria-label="放大查看耳夹造型" data-zoom="assets/finish.webp" data-alt="耳夹原型 · ImageGen 二次生成"><svg><use href="#plus"/></svg></button>
+ <div class="imprint"><span>CAMERA CONTROLS</span><i></i><span>24 FPS</span></div>
+ </div>
+ <div class="quick" aria-label="按拍摄目的选择镜头">
+ <a href="#camera" data-lens="0" aria-label="推近，看切面。进入工作台演示"><div class="miniPic"><img src="optics/01-end.webp" alt=""></div><div class="quicktype"><b>Dolly In</b><span>推近<small> / </small>看切面</span><span data-path="0" aria-hidden="true"></span></div></a><a href="#camera" data-lens="1" aria-label="向左弧移，看开口。进入工作台演示"><div class="miniPic"><img src="optics/02-mid.webp" alt=""></div><div class="quicktype"><b>Arc Left</b><span>向左弧移<small> / </small>看开口</span><span data-path="1" aria-hidden="true"></span></div></a><a href="#camera" data-lens="2" aria-label="升起，看全形。进入工作台演示"><div class="miniPic"><img src="optics/03-end.webp" alt=""></div><div class="quicktype"><b>Crane Up</b><span>升起<small> / </small>看全形</span><span data-path="2" aria-hidden="true"></span></div></a>
+ </div>
+</section>
+<section id="film" class="band">
+ <div class="wrap">
+ <div class="pair">
+ <div><div class="kicker">CAMPAIGN FILM</div><h2>照片选好了。<br>镜头怎么选？</h2></div>
+ <div class="copy"><p>面对一长列英文预设，第一次做产品视频的人很难预想结果。这个 Higgsfield DoP 概念项目从三个拍摄目的出发，让创作者先看差异，再回到工作台找到对应选项。</p>
+ <p class="role"><b>我的工作</b>选定产品和时装科技方向，提出放慢开场、让重音贴合画面、区分三种运镜的声音。Codex 协助设计与制作。</p></div></div>
+ <div class="cinema">
+ <button class="still" aria-label="播放 30 秒概念主片" data-movie="film-30"><img src="optics/film.webp" alt="主片开场，镜头绕过展厅中的银雕"><span class="disc"><svg><use href="#play"/></svg></span></button>
+ <div class="chapterNav" aria-label="从关键段落播放主片">
+ <button data-movie="film-30" data-start="0"><em>00:00</em>开场弧移</button><button data-movie="film-30" data-start="5"><em>00:05</em>工作台</button><button data-movie="film-30" data-start="8"><em>00:08</em>三种镜头</button><button data-movie="film-30" data-start="20"><em>00:20</em>对照与收尾</button></div>
+ </div>
+ <div class="fine"><span>主片使用展厅场景，下方演示采用新的柔光棚。银雕单独建模，运镜均为本地三维预演。</span><a href="#credits">制作分工与来源</a></div>
+ </div></section>
+
+<section id="camera" class="band night">
+ <div class="wrap">
+ <div class="pair"><div><div class="kicker">CAMERA CONTROLS</div><h2>先选想看的，<br>再选怎么拍。</h2></div>
+ <div class="copy"><p>银雕、光线和起始画面保持一致，只移动摄影机。点选镜头，查看它在工作台的位置。切到三屏模式，就能逐帧对照。</p></div></div>
+ <div id="lab">
+ <div class="modebar"><div class="mode" role="group" aria-label="演示模式"><button aria-pressed="false" data-mode="0">工作台与预演</button><button aria-pressed="true" data-mode="1">三屏同步</button></div><em>5 SEC &nbsp; / &nbsp; 24 FPS</em></div>
+ <div id="lenses" role="group" aria-label="选择镜头">
+ <button data-pick="0" aria-pressed="false"><span><b>DOLLY IN</b><span>推近 <small>/</small> 看切面</span></span><span data-path="0" aria-hidden="true"></span></button><button data-pick="1" aria-pressed="true"><span><b>ARC LEFT</b><span>向左弧移 <small>/</small> 看开口</span></span><span data-path="1" aria-hidden="true"></span></button><button data-pick="2" aria-pressed="false"><span><b>CRANE UP</b><span>升起 <small>/</small> 看全形</span></span><span data-path="2" aria-hidden="true"></span></button>
+ </div>
+ <div class="stage triple">
+ <div id="workbench" hidden>
+ <button type="button" id="uiPreview" aria-label="放大查看工作台截图"><img width="1280" height="720" alt="Higgsfield 公开界面，弧移预设" src="proof/03-arc.webp" loading="lazy"><span class="target"></span><i><svg><use href="#plus"/></svg></i></button>
+ </div>
+ <div class="lens"><video muted playsinline preload="none" aria-label="推近柔光棚预演" poster="optics/01-start.webp"></video><span>推近</span></div><div class="lens"><video muted playsinline preload="none" aria-label="向左弧移柔光棚预演" poster="optics/02-start.webp"></video><span>向左弧移</span></div><div class="lens"><video muted playsinline preload="none" aria-label="升起柔光棚预演" poster="optics/03-start.webp"></video><span>升起</span></div>
+ </div>
+ <div class="controls"><button id="drive" aria-label="同步播放"><svg><use href="#play"/></svg><span>同步播放</span></button>
+ <button id="reset" aria-label="回到共同首帧" title="回到共同首帧"><svg viewBox="0 0 24 24"><path d="M5 9a8 8 0 1 1 .3 7M5 3v6h6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>共同首帧</span></button>
+ <input type="range" id="seek" min="0" max="119" step="1" value="0" aria-label="逐帧查看运镜"><output id="time" for="seek">001 / 120</output></div>
+ <div class="moments" role="group" aria-label="定格观察"><b>定格观察</b><button data-frame="0">起始画面</button><button data-frame="60">绕过正面</button><button data-frame="94">开口交叠</button><button data-frame="119">最终构图</button></div>
+ <div class="guide"><div><div id="menuName"></div><p id="purpose" aria-live="polite"></p></div>
+ <div class="demoBtns"><button class="action" id="revealMenu">看预设位置</button><button id="micro" class="line" data-movie="02-guide"><svg><use href="#play"/></svg>看操作 <em>06s</em></button></div></div>
+ <div class="howto" hidden><div role="group" aria-label="操作路径"><button data-step="0">添加首帧</button><button data-step="1">选分组</button><button data-step="2">找预设</button><button data-step="3">描述动作</button></div><p id="stepText"></p></div>
+ <div class="fine"><span id="labNote" role="status">公开工作台截图与本地三维预演。未上传首帧或调用 Higgsfield 生成。</span><a target="_blank" rel="noopener" href="site/index.html#guide" id="fullGuide">完整操作指南</a></div>
+ </div>
+ </div>
+</section>
+
+<section id="vision" class="band"><div class="wrap">
+ <div class="pair"><div><div class="kicker">ART DIRECTION</div><h2>从耳边的一道光，<br>到可以绕行的银雕。</h2></div>
+ <div class="copy"><p>正脸的眼神很抓人，耳夹却退到了边缘。侧脸让银面完整露出，目光引向左侧标题。第二次生成时，要求加厚上端切面，让下沿和皮肤拉开明暗差。</p>
+ <button class="line" data-zoom="assets/cast.webp" data-alt="三张备选 · 正面、侧逆光、背影">看三张备选人像 <svg><use href="#plus"/></svg></button></div></div>
+ <div class="visuals">
+ <figure><button class="editorial" data-zoom="assets/finish.webp" data-alt="浅灰侧脸 · 最终选片"><img loading="lazy" src="assets/finish.webp" alt="侧面完整露出耳夹，主体视线朝左"></button><figcaption>主视觉选片 <em>IMAGEGEN</em></figcaption></figure>
+ <figure><div class="wipe" id="faces">
+ <img src="assets/finish.webp" loading="lazy" alt="二次生成后的银饰与肤色分离">
+ <img class="was" src="assets/muse.webp" loading="lazy" alt="原始人像">
+ <label><span>原始</span><span>二次生成</span></label><i>Ⅱ</i>
+ <input type="range" aria-label="拖动查看两轮生成的耳夹细节" min="0" max="100" value="46"></div><figcaption>拖动对比耳夹细节 <em>A / B</em></figcaption>
+ </figure></div>
+ <div class="shape"><div class="shapeCopy"><div class="kicker">FORM & LIGHT</div><h3>让开口，<br>成为镜头的落点。</h3><p>初稿接近一个圆环。把开口抬高，再错开两端，镜头才有值得靠近的切面和绕过去才能看清的厚度。</p>
+ <p>同一件银雕，换到柔光棚。收起背景阶梯，保留地面刻度，用宽光源分开拉丝面与镜面。</p><a class="line" href="gallery/index.html" target="_blank" rel="noopener">打开三维摄影棚</a></div>
+ <figure><button data-zoom="optics/hero.webp" data-alt="柔光棚 · 银雕定稿" id="modelView"><img loading="lazy" width="1440" height="810" src="optics/hero.webp" alt="柔光棚里的银雕定稿"></button>
+ <div class="stageTabs" role="group" aria-label="切换造型与光线"><button data-study="0">造型初稿</button><button data-study="1">网格</button><button data-study="2">展厅</button><button data-study="3" aria-pressed="true">柔光棚</button></div></figure></div>
+</div></section>
+<section id="motion" class="night"><div class="wrap">
+ <div class="motionTitle"><div><div class="kicker">MOTION LANGUAGE</div><h2>把五秒钟，<br>画成一条线。</h2></div>
+ <button class="line" data-movie="motion-type-09"><svg><use href="#play"/></svg>动态字标 <em>09 s</em></button></div>
+ <div class="plotstage">
+ <div class="motions" role="group" aria-label="选择要播放的三维路径">
+ <button data-trajectory="0" aria-label="预览DOLLY IN五秒轨迹"><span data-path="0"></span><span><b>DOLLY IN</b><em>向前 7.83 m</em></span></button><button data-trajectory="1" aria-label="预览ARC LEFT五秒轨迹"><span data-path="1"></span><span><b>ARC LEFT</b><em>水平转角 75°</em></span></button><button data-trajectory="2" aria-label="预览CRANE UP五秒轨迹"><span data-path="2"></span><span><b>CRANE UP</b><em>升高 11.43 m</em></span></button>
+ </div>
+ <div class="meshStage">
+ <video hidden muted playsinline preload="none" poster="optics/line01.webp" aria-label="推近网格预演"></video><video  muted playsinline preload="none" poster="optics/line02.webp" aria-label="弧移网格预演"></video><video hidden muted playsinline preload="none" poster="optics/line03.webp" aria-label="升起网格预演"></video>
+ <div class="runline"><button id="tracePlay"><svg><use href="#play"/></svg><span>播放轨迹</span></button><input type="range" id="traceSeek" min="0" max="119" value="60" aria-label="定格查看轨迹"><em id="traceFrame">F 061</em></div>
+ </div></div>
+ <div class="fine"><span>三条摄影机路径，各 120 帧。圆点标记机位，短线间隔一秒。数值来自本地三维场景。</span><span id="coords">相机坐标</span></div>
+ </div></section>
+<section id="sound" class="band night"><div class="wrap"><div id="acoustic"></div></div></section>
+<section id="edit" class="band">
+<div class="wrap">
+ <div class="pair"><div><div class="kicker">EDITING NOTES</div><h2>开场五秒，<br>只留一次弧移。</h2></div>
+ <div class="copy"><p>早期版本在五秒内切换人像、网格和菜单，银雕还没看清，操作已经开始。把整段时间留给一次弧移，第五秒后再并排呈现两个分组，让高亮框带动视线。</p>
+ <button class="line" data-board="ae">查看剪辑时间线 <svg><use href="#plus"/></svg></button></div></div>
+ <div class="swap">
+ <figure><video muted playsinline preload="none" poster="optics/open-2.2.webp" data-cut="2.2" aria-label="开场A，快速切换"></video><figcaption>A　快速切换<em>00–05 s</em></figcaption></figure><figure><video muted playsinline preload="none" poster="optics/open-2.7.webp" data-cut="2.7" aria-label="开场B，保留完整弧移"></video><figcaption>B　保留完整弧移<em>00–05 s</em></figcaption></figure>
+ </div>
+ <div class="runline"><button class="action" id="swapPlay"><svg><use href="#play"/></svg><span>同步看初剪与定稿</span></button><input type="range" value="56" min="0" max="119" aria-label="对比片头同一帧" id="swapSeek"><em id="swapTime">2.33 s</em></div>
+ <p class="note">静音对照 · 两版保留实际剪辑时长。定稿在首帧处说明银雕单独建模，避免产生自动建模的误解。</p>
+</div></section>
+
+<section id="rollout" class="band"><div class="wrap">
+ <div class="pair"><div><div class="kicker">CAMPAIGN SERIES</div><h2>换了画幅，<br>保留观看线索。</h2></div><div class="copy"><p>竖版先用 3.5 秒展示一次弧移。收藏图把中文分组和英文名排在一起，方便回到工作台查找。海报重新取景，依次保留切口、交叠和俯视轮廓。</p>
+ <button class="line" data-art="0">看全部九张平面 <svg><use href="#plus"/></svg></button></div></div>
+ <div class="posters"><button data-art="3" aria-label="查看推近海报"><img width="900" height="1200" loading="lazy" src="artwork/04-Poster.webp" alt="推近系列海报"></button><button data-art="4" aria-label="查看弧移海报"><img width="900" height="1200" loading="lazy" src="artwork/05-Poster.webp" alt="弧移系列海报"></button><button data-art="5" aria-label="查看升起海报"><img width="900" height="1200" loading="lazy" src="artwork/06-Poster.webp" alt="升起系列海报"></button></div>
+ <div class="channelTitle"><h3>从展厅到竖屏</h3><button class="line" data-art="6">查看横幅 <em>3 : 1</em></button></div>
+ <div class="social">
+ <button data-art="7"><img loading="lazy" width="540" height="960" src="artwork/08-Cover.webp" alt="社媒视频封面"></button>
+ <button class="vertical" data-movie="social-12" aria-label="播放 12 秒社媒竖版"><img loading="lazy" src="review/social-0030.webp" alt="竖版影片"><span class="disc"><svg><use href="#play"/></svg></span><b>竖版　00:12</b></button>
+ <button data-art="8"><img loading="lazy" src="artwork/09-Notes.webp" alt="运镜收藏图"></button>
+ </div></div></section>
+
+<section id="system" class="band night"><div class="wrap">
+ <div class="pair"><div><div class="kicker">DESIGN SYSTEM</div><h2>再做一个「拉远」，<br>哪些可以沿用？</h2></div><div class="copy"><p>保留字阶、刻度和画面网格，反向读取同一条路径的 120 帧。切换方向和画幅，看标题、机位与构图如何配合。</p><button class="line" data-board="figma">查看组件状态图 <svg><use href="#plus"/></svg></button></div></div>
+ <div class="specimen">
+ <div class="specControls">
+ <div><span>运动方向</span><div role="group" aria-label="选择运镜方向"><button data-dir="0" aria-pressed="true">推近</button><button data-dir="1" aria-pressed="false">拉远</button></div></div>
+ <div><span>画幅适配</span><div role="group" aria-label="选择构图"><button data-ratio="wide" aria-pressed="true">16 : 9</button><button data-ratio="print" aria-pressed="false">3 : 4</button><button data-ratio="phone" aria-pressed="false">9 : 16</button></div></div>
+ <div class="palette"><span>界面用色</span><div><i></i><i></i><i></i></div></div>
+ <p>黑白区分信息层级，荧光色保留给选中状态与运动轨迹。英文定镜头名，中文讲画面变化，等宽数字标时间。</p>
+ </div>
+ <div class="worktable">
+ <div class="built" data-size="wide"><div class="layout" id="layout"><img src="optics/01-end.webp" loading="lazy" alt="银雕预演画面"><div class="example"><strong>Higgsfield <small>DoP</small></strong><div><b>DOLLY IN</b><span>推近，看切面</span></div><div class="rule"><span data-path="0"></span><em>05.00 s</em></div></div></div></div>
+ <div class="runline"><button id="samplePlay"><svg><use href="#play"/></svg><span>播放示例</span></button><input type="range" value="119" min="0" max="119" id="sample" aria-label="组件演示帧"></div></div></div>
+ <div class="fine"><span>拉远为反向复用示意。交接资料含 Figma 组件重建脚本、SVG 与后期镜头表。</span><a href="case/index.html#p19" target="_blank" rel="noopener">展开组件拆解</a></div>
+ </div></section>
+<section class="band night" id="all"><div class="wrap">
+ <div class="pair indexhead"><div><div class="kicker">PROJECT INDEX</div><h2>作品清单</h2></div><a class="action" href="case/index.html" target="_blank" rel="noopener">浏览完整案例 <em>21 章</em></a></div>
+ <div class="indexlist">
+ <div><h3>产品体验</h3><div><a href="site/index.html" target="_blank" rel="noopener">交互专题</a><a href="site/index.html#compare" target="_blank" rel="noopener">三屏同步对照</a><a href="site/index.html#guide" target="_blank" rel="noopener">预设路径</a><a href="gallery/index.html" target="_blank" rel="noopener">三维机位预演</a></div></div>
+ <div><h3>动态影像</h3><div><button data-movie="film-30">横版主片 · 30 秒</button><button data-movie="social-12">竖版短片 · 12 秒</button><button data-movie="motion-type-09">动态字标 · 9 秒</button><button data-board="ae">分镜与剪辑时间线</button></div></div>
+ <div><h3>操作演示</h3><div><button data-movie="01-guide">推近</button><button data-movie="02-guide">向左弧移</button><button data-movie="03-guide">升起</button><span>各 6 秒 · 静音</span></div></div>
+ <div><h3>声音实验</h3><div><button data-listen="3">试听 A / B</button><button data-movie="sound-cut-24">纯拟音对照 · 24 秒</button><a href="case/index.html#p14" target="_blank" rel="noopener">声画提示点</a><a href="case/index.html#p15" target="_blank" rel="noopener">双声道分析</a></div></div>
+ <div><h3>品牌视觉</h3><div><button data-art="0">主视觉 × 3</button><button data-art="3">系列海报 × 3</button><button data-art="6">横幅</button><button data-art="7">封面</button><button data-art="8">速查图</button><button data-board="figma">组件状态与复用</button></div></div>
+ </div>
+ <details id="refs"><summary>参考研究 <em>12 个案例</em></summary><div id="research"></div></details>
+ <details id="credits"><summary>制作分工与素材来源</summary><div class="credits">
+ <div><h3>独立概念设计</h3><p>我选定 Higgsfield 与时装科技方向，提出放慢开场、对齐声画、区分三种运镜音效的调整要求。Codex 协助调研、设计、编程和音视频制作。ImageGen 生成虚构成年人物，Three.js 用于银雕建模和本地机位预演。</p>
+ <p>界面取自公开中文工作台，包含后期标注。本项目未登录、未上传首帧或提交生成。所有运镜均为本地预演。未受品牌委托，无真实投放或用户测试数据。网页预演采用柔光棚，成片与原平面沿用展厅。</p></div>
+ <div><h3>声音与配乐</h3><p>电子打击乐改编自斯科特·乔普林《枫叶拉格》的<a href="https://levysheetmusic.mse.jhu.edu/collection/171/085" target="_blank" rel="noopener">1899 年乐谱</a>。使用六段 CC0 录音，按机位重做远近、方向和反射。成片为双声道。</p><div id="recordings"></div></div></div>
+ </details>
+ <div class="closing"><span>Higgsfield DoP · 独立概念设计</span><a href="https://portfolio.szydym.com/#feature">继续看 IJane 的工作案例 · 贝利泰</a></div><footer><a class="signature" href="https://portfolio.szydym.com/"><i>IJane</i><span>返回总作品集</span></a><a href="#top">回到顶部</a></footer>
+ </div></section></main>
+
+<dialog id="viewer" aria-labelledby="viewerTitle">
+ <div class="topline"><h2 id="viewerTitle">作品预览</h2><button id="closeViewer" type="button">关闭 <svg><use href="#cross"/></svg></button></div>
+ <video controls playsinline preload="none" hidden></video>
+ <div class="light" hidden><img alt=""></div>
+ <div class="pager" hidden><button type="button" id="prevArt">上一张</button><span aria-live="polite"></span><button type="button" id="nextArt">下一张</button></div>
+ <div id="credit"></div>
+</dialog>
+<script src="clips.js"></script><script src="site/tracks.js"></script><script src="optics/camera.js"></script>
+<script src="research/sources.js"></script><script src="research/recordings.js"></script>
+<script src="case/field-data.js"></script><script src="journal.js"></script><script src="case/listen.js"></script><script src="acoustic.js"></script>
+</body></html>

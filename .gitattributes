@@ -1,0 +1,6 @@
+# Preserve the exact deployment bytes for all existing versions.
+* -text
+*.mp4 binary
+*.m4a binary
+*.webp binary
+*.jpg binary

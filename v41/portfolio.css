@@ -1,0 +1,149 @@
+/* V4.1. Only explicit editorial calls to action get a mark. */
+#menu a:after{height:5px;width:5px;border-radius:50%;left:50%;bottom:4px;right:auto;transform-origin:center;transform:translateX(-50%) scale(0);transition:transform .24s var(--hf-ease)}
+#menu a:is(:hover,[aria-current=true]):after{transform:translateX(-50%) scale(1)}
+#menu a:focus-visible:after{transform:translateX(-50%) scale(1)}
+#menuOpen,.visit,.signature{min-height:44px}
+#menuOpen{min-width:44px}
+#bar .tools{gap:clamp(10px,1.7vw,30px)}
+.hotspot{--d:clamp(44px,3.15vw,70px)}
+#all .indexlist :is(a,button){min-width:44px}
+#all .credits p a{display:inline-flex;align-items:center;min-height:44px;vertical-align:middle}
+.insight summary:after,.insight[open] summary:after{display:none}
+.insight summary{line-height:1.44}
+#camera .insight summary i,#system .insight summary i{margin-left:auto}
+.visit{display:flex;align-items:center}
+.switchHero{padding:0;gap:0;border-color:#eee8}.switchHero button{position:relative;isolation:isolate;padding:.48em 1.32em;min-height:44px;transition:color .16s}
+.switchHero button:before{position:absolute;inset:4px;border-radius:80px;background:#f8f8f6;content:"";opacity:0;z-index:-1;transition:opacity .2s}
+.switchHero button[aria-pressed=true]{background:transparent;color:#101112}
+.switchHero button[aria-pressed=true]:before{opacity:1}
+.leadBtns{gap:clamp(16px,1.72vw,34px)}
+.leadBtns a[data-hf=path][data-hf-small]{flex:none;--hf-size:clamp(15px,1.16vw,21px)}
+.leadBtns a[data-hf=path]>.hf-glyph{border-radius:0}
+.quick a:after{display:none}
+.quick a:focus-visible{outline-offset:-4px}
+.quick a{transition:background-color .25s}
+.quick .quicktype{min-width:0}
+.quick .jumpNote{color:#353738;font-weight:500}
+.quick .quicktype [data-path]{margin:0}
+#all .indexlist :is(a,button){white-space:normal}
+.quick a:is(:focus-visible,:active){background-color:var(--acid)}
+.quick a:active .quicktype>span{color:#101112}
+.quick a:active .miniPic{mix-blend-mode:normal}
+.copy [data-hf]{margin-top:1.45em}
+#rollout .copy [data-hf]{margin-top:1.25em}
+#vision .shapeCopy [data-hf]{margin-top:.3em}
+#motion .motionTitle button[data-hf]{flex:none}
+#camera .fine,#rollout .fine,#system .fine{align-items:center}
+#camera .fine a,#rollout .fine a,#system .fine a{flex:none}
+#system .handoffText [data-hf]{margin-top:1.6em}
+#system .specimenMore .fine a{white-space:normal}
+#system .beforeAfter>div{transition:color .2s}
+#system .beforeAfter>div em{color:#bdc0bf;display:inline-flex;align-items:center;gap:.6em}
+#system .beforeAfter>div em:before{content:"";display:inline-block;width:.89em;height:.89em;background:currentColor;clip-path:polygon(0 0,28% 0,28% 12%,12% 12%,12% 88%,28% 88%,28% 100%,0 100%,0 0,72% 0,100% 0,100% 100%,72% 100%,72% 88%,88% 88%,88% 12%,72% 12%,72% 0)}
+#system .beforeAfter:is(:hover,:focus-visible)>div em{color:var(--acid)}
+#system .beforeAfter img{transform-origin:50% 34%;transition:filter .33s}
+#rollout .adRail button{background:#101112}
+#rollout .adRail button:active img{opacity:.88}
+#rollout .adSteps button{transition:background-color .18s,transform .18s;font:400 21px/1 Arial}
+#rollout .adSteps button:active{transform:scale(.91)}
+#rollout .adFoot{margin-top:12px}
+#rollout .billboard{transition:opacity .22s}
+#rollout .billboard:active{opacity:.86}
+#film .refJump{display:flex;align-items:center;border:0;color:#252728;min-height:44px;gap:.65em}
+.refJump:before{content:"";display:block;width:1.25em;height:1.25em;background:linear-gradient(currentColor,currentColor) center/62% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 62% no-repeat;border:1.25px solid;border-radius:50%}
+#film .refJump:is(:hover,:focus-visible):before{background-color:var(--acid)}
+#film .chapterNav button{min-height:48px;transition:color .2s}
+.controls button,.mode button,.runline button,.stageTabs button,.moments button,.specControls button,.howto button,.mixer button,.pager button,.toTop{min-height:44px}
+#camera #reset{min-width:44px}
+#camera .howto button,.stageTabs button{position:relative;transition:background .2s,color .2s}
+#camera .howto button{min-width:44px;border:none;color:#bdbfc0}
+#camera .howto button[aria-pressed=true]{color:var(--acid)}
+#camera .howto button[aria-pressed=true]:before{content:"";position:absolute;bottom:0;left:calc(50% - 2.5px);width:5px;height:5px;background:currentColor;border-radius:100%}
+#camera .moments button{font-variant-numeric:tabular-nums}
+#camera .mode{padding:2px}
+#camera button#revealMenu{transition:transform .16s,background-color .18s}
+#camera button#revealMenu:active{transform:scale(.97)}
+#camera button#micro{flex:none}
+#vision .stageTabs{border-bottom:1px solid var(--rule)}
+#vision .stageTabs button{border:0;min-height:50px;padding:.94em 0;color:var(--copy)}
+#vision .stageTabs button[aria-pressed=true]{color:#101112;background:#e6e7e4}
+#vision .stageTabs button[aria-pressed=true]:before{content:"";display:inline-block;vertical-align:.18em;width:.39em;height:.39em;background:currentColor;border-radius:50%;margin-right:.45em}
+#viewer .topline button,#viewer .pager button{min-width:44px;min-height:44px}
+#all .indexlist :is(button,a){position:relative;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;transition:color .16s}
+#all .indexlist>div>div{gap:0 clamp(24px,2vw,40px)}
+#all .indexlist [data-movie]:before{content:"";width:.56em;height:.65em;clip-path:polygon(0 0,100% 50%,0 100%);background:currentColor;opacity:.74;margin-right:.56em}
+#all .indexlist [data-movie]:is(:hover,:focus-visible):before{opacity:1}
+#all .indexlist>div{padding-block:clamp(15px,1.65vw,32px)}
+#all #refs a,#all #recordings a{color:var(--paper);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;gap:8px}
+#all #refs a:hover,#all #recordings a:hover{color:var(--acid)}
+#all :is(#refs,#recordings) a:after{flex:none;content:"";background:var(--acid);width:13px;height:13px;clip-path:polygon(0 12%,37% 12%,37% 23%,11% 23%,11% 89%,77% 89%,77% 63%,88% 63%,88% 100%,0% 100%,0 12%,55% 0,100% 0,100% 45%,88% 45%,88% 21%,39% 70%,30% 61%,79% 12%,55% 12%,55% 0)}
+#all .toTop{display:inline-flex;align-items:center;gap:.54em}
+#all .closing a{min-height:44px;display:inline-flex;align-items:center}
+#all .toTop svg{transition:transform .18s}
+#all .toTop:is(:hover,:focus-visible) svg{transform:translateY(-3px)}
+@media(hover:hover) and (pointer:fine){
+ .quick a:hover{background:#e5e6e3}
+ .quick a:hover .jumpNote{color:var(--ink)}
+ .quick a:hover .miniPic{mix-blend-mode:normal}
+ .quick a:hover .miniPic img{transform:none}
+ #system .beforeAfter:hover img{filter:brightness(1.035)}
+ #camera .howto button:hover{color:var(--acid)}
+ .adRail button:hover img{transform:scale(1.027)}
+}
+@media(max-width:1160px){
+ .quick .quicktype{display:grid;grid-template-columns:auto 1fr;column-gap:7px;align-items:center}
+ .quick .quicktype [data-path]{display:block;width:3.6vw;min-width:35px}
+ .quick .quicktype .jumpNote{font-size:12px}
+}
+@media(min-width:741px) and (max-width:1030px){
+ .leadBtns{gap:14px}.leadBtns .longCue{display:none}
+ .leadBtns a[data-hf=path][data-hf-small]{--hf-size:14px}
+ .leadBtns .action{font-size:14px}
+ .leadBtns a[data-hf=path]>.hf-glyph{width:2.9em}
+}
+@media(max-width:940px){
+ #menu a{min-height:46px;padding-left:12px}
+ #menu a:after{bottom:calc(50% - 3px);left:0}
+ .adFoot{flex-wrap:wrap;gap:6px 12px}
+}
+@media(max-width:740px){
+ .leadBtns{gap:clamp(12px,4.6vw,24px)}
+ .switchHero{top:calc(clamp(265px,86vw,470px) - 62px)}
+ .quick .quicktype{display:grid;grid-template-columns:auto 1fr;column-gap:5px}
+ .quick .quicktype [data-path]{display:block;min-width:0;width:clamp(30px,8.8vw,44px)}
+ .quick .quicktype .jumpNote{font-size:12px;letter-spacing:-.024em}
+ .quick .quicktype>span{line-height:1.35}
+ .quick a{padding-bottom:14px}
+ .quick .miniPic{width:100%}
+ .copy [data-hf]{margin-top:1.16em}
+ #rollout .adFoot{gap:4px;align-items:center;justify-content:space-between}
+ #rollout .adFoot a[data-hf][data-hf-small]{font-size:14px}
+ #rollout .adFoot span{font-size:12px}
+ #camera .fine,#system .fine{gap:12px}
+ .fine a[data-hf]{white-space:normal}
+ #camera .mode button{padding:8px 13px}
+ #camera .guide{gap:20px}
+ #camera .demoBtns{gap:clamp(13px,5vw,32px)}
+ #vision .stageTabs button[aria-pressed=true]:before{margin-right:.3em}
+ #all .indexlist>div{padding:16px 0 14px;gap:8px}
+ #all .indexlist>div>div{gap:1px 20px}
+ #all .indexlist :is(button,a){font-size:15px}
+ #all .indexhead{align-items:start}
+ #all .indexhead a{align-self:flex-start}
+ #all .indexhead .hf-glyph{margin-left:.26em}
+ #sound .archiveLabel{gap:8px}
+ #film .chapterNav button{min-height:54px}
+ .insight summary{gap:12px}
+}
+@media(max-width:384px){
+ .leadBtns .longCue{display:none}
+ .leadBtns a[data-hf=path][data-hf-small]{--hf-size:14px}
+ .leadBtns .action{padding-inline:12px}
+ .quick .quicktype>span{letter-spacing:-.025em}
+ #vision .stageTabs button{font-size:13px}
+ #camera .moments{font-size:13px}
+ #bar .tools{gap:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ #all .toTop:is(:hover,:focus-visible) svg,#rollout .adRail button:hover img{transform:none}
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101113">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="../mark.svg">
+<title>首屏动效对比 · Move the Frame — IJane</title>
+<link rel="stylesheet" href="screen.css">
+<script src="../clips.js" defer></script>
+<script src="review.js" defer></script>
+</head>
+<body>
+<header>
+ <div class="by"><a href="../index.html" aria-label="IJane · 返回正式版">IJane</a><span>Higgsfield <small>DoP</small></span></div>
+ <div role="group" aria-label="预览尺寸" id="formats">
+  <button data-size="desktop"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="13" rx="1.8"/><path d="M12 18v3m-5 0h10"/></svg>电脑</button>
+  <button data-size="mobile"><svg viewBox="0 0 24 24"><rect x="5.5" y="1.8" width="13" height="20.4" rx="2.8"/><path d="M10 19h4"/></svg>手机</button>
+ </div>
+</header>
+<main>
+ <div id="board">
+  <h1>首屏动效对比</h1>
+  <div class="player">
+   <video muted playsinline preload="metadata" aria-label="A 版和 B 版首屏同步演示"></video>
+   <p role="status" id="error" hidden>未能载入预览。<button id="retry">重试</button></p>
+  </div>
+  <div class="transport">
+   <button id="play" aria-label="播放" title="播放">
+    <svg viewBox="0 0 24 24" class="start"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></svg>
+    <svg viewBox="0 0 24 24" class="hold"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>
+    <svg viewBox="0 0 24 24" class="again"><path d="M4.5 10a8 8 0 1 1 .6 6M4.5 4.5V10h5.6" stroke-width="2.1"/></svg>
+   </button>
+   <output id="stamp" aria-live="off">0.00 s</output>
+   <input type="range" id="seek" min="0" max="108" step="1" value="0" aria-label="按帧查看两版对比">
+   <button id="speed" aria-label="切换到半速">1×</button>
+   <button id="replay" title="从头播放"><svg viewBox="0 0 24 24"><path d="M4.5 10a8 8 0 1 1 .6 6M4.5 4.5V10h5.6"/></svg>重播</button>
+  </div>
+ </div>
+ <div class="editions">
+  <a href="../v421.html" target="_blank" rel="noopener"><b>A</b>体验原版</a>
+  <a href="../index.html" target="_blank" rel="noopener"><b>B</b>体验正式版</a>
+ </div>
+</main>
+</body>
+</html>

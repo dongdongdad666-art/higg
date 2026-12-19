@@ -1,0 +1,78 @@
+/* MOVE THE FRAME / the action, its camera path and its material. */
+:where(:root){--hf-lime:#d8ff31;--hf-fg:#101112;--hf-bg:#f8f8f6;--hf-sub:#484b4e;--hf-ease:cubic-bezier(.2,.74,.28,1)}
+:where([data-hf-dark],.night){--hf-fg:#f8f8f6;--hf-bg:#101112;--hf-sub:#c3c5c4}
+:where([data-hf-paper]){--hf-fg:#101112;--hf-bg:#f8f8f6;--hf-sub:#484b4e}
+html body :is(a,button)[data-hf]{
+ --hf-size:clamp(16px,1.17vw,20px);--hf-height:clamp(48px,3.65vw,60px);
+ display:inline-flex;flex:0 1 auto;align-items:center;justify-content:center;position:relative;isolation:isolate;box-sizing:border-box;
+ padding:0;min-height:var(--hf-height);width:max-content;max-width:100%;background:none;color:var(--hf-fg);
+ border:0;border-radius:0;text-decoration:none;box-shadow:none;font:600 var(--hf-size)/1.38 Arial,"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;letter-spacing:-.018em;
+ gap:.8em;text-align:left;touch-action:manipulation;cursor:pointer;transition:transform .16s var(--hf-ease),color .18s;
+}
+html body :is(a,button)[data-hf][data-hf-small]{--hf-size:clamp(14px,1.04vw,17px);--hf-height:44px;gap:.59em}
+html body :is(a,button)[data-hf]:focus-visible{outline:3px solid #4185f9;outline-offset:5px}
+html body :is(a,button)[data-hf]:active{transform:scale(.967)}
+html body :is(a,button)[data-hf]:disabled{opacity:.5;cursor:default}
+html body :is(a,button)[data-hf]>.hf-glyph{box-sizing:border-box;display:block;position:relative;flex:none;pointer-events:none;line-height:0;padding:0;margin:0;min-width:0}
+html body [data-hf]>.hf-glyph>svg{display:block;flex:none;width:100%;height:100%;transform:none;margin:0;color:inherit;max-width:none}
+[data-hf] .hf-label{display:flex;flex-direction:column;gap:.31em;align-items:flex-start}
+[data-hf] .hf-label strong{font:inherit}
+[data-hf] .hf-label small{font:400 clamp(12px,.88vw,15px)/1.32 Consolas,"Microsoft YaHei","PingFang SC",monospace;letter-spacing:.01em;color:var(--hf-sub)}
+html body :is(a,button)[data-hf=frame]{padding:.64em 1.27em;transition:transform .17s var(--hf-ease),color .1s}
+html body :is(a,button)[data-hf=frame][data-hf-small]{padding:.55em 1.02em}
+html body :is(a,button)[data-hf=frame]>.hf-glyph{position:absolute;inset:0;z-index:-1;transition:inset .25s var(--hf-ease);color:inherit}
+html body :is(a,button)[data-hf=frame]>.hf-glyph>i{box-sizing:border-box;position:absolute;width:.55em;height:.55em;background:none;border:solid currentColor;border-width:1.75px 0 0 1.75px;border-radius:0}
+html body [data-hf=frame]>.hf-glyph i:nth-child(1){left:0;top:0}
+html body [data-hf=frame]>.hf-glyph i:nth-child(2){right:0;top:0;transform:rotate(90deg)}
+html body [data-hf=frame]>.hf-glyph i:nth-child(3){right:0;bottom:0;transform:rotate(180deg)}
+html body [data-hf=frame]>.hf-glyph i:nth-child(4){left:0;bottom:0;transform:rotate(270deg)}
+html body :is(a,button)[data-hf=frame]::before{content:"";position:absolute;background:var(--hf-lime);inset:0;z-index:-2;pointer-events:none;transform:none;opacity:0;clip-path:inset(0 33%);transition:clip-path .22s var(--hf-ease),opacity .12s}
+html body :is(a,button)[data-hf=stack]{min-height:max(58px,var(--hf-height));gap:1.1em}
+html body [data-hf=stack]>.hf-glyph{width:3.78em;height:2.67em}
+html body [data-hf=stack]>.hf-glyph img{display:block;position:absolute;top:0;left:calc(50% - 1em);height:100%;width:2em;max-width:none;object-fit:cover;box-shadow:0 1px 4px #10111236;transform-origin:50% 95%;transition:transform .27s var(--hf-ease)}
+html body [data-hf=stack]>.hf-glyph img:first-child{transform:translateX(39%) rotate(10deg)}
+html body [data-hf=stack]>.hf-glyph img:nth-child(2){transform:translateY(-3%)}
+html body [data-hf=stack]>.hf-glyph img:last-child{transform:translateX(-38%) rotate(-8deg)}
+html body [data-hf=stack][data-hf-small]>.hf-glyph{height:2.25em;width:3.18em}
+html body [data-hf=stack][data-hf-small]>.hf-glyph img{width:1.7em;left:calc(50% - .85em)}
+html body [data-hf=stack]:is([data-samples=revision],[data-samples=teasers])>.hf-glyph img{width:1.54em;left:calc(50% - .77em)}
+html body [data-hf=stack][data-samples=revision]>.hf-glyph{width:2.85em}
+html body [data-hf=stack][data-samples=revision]>.hf-glyph img{height:100%;width:1.28em;left:calc(50% - .64em)}
+html body :is(a,button)[data-hf=stack][data-hf-small]{min-height:44px;gap:.78em}
+html body :is(a,button)[data-hf=path]>.hf-glyph{width:3.84em;height:2.73em;display:grid;place-items:center;background:var(--hf-fg);color:var(--hf-bg);padding:.16em .21em;transition:background-color .18s,color .18s}
+html body :is(a,button)[data-hf=path][data-hf-small]>.hf-glyph{width:3.2em;height:2.28em;padding:.1em .25em}
+html body [data-hf=path]>.hf-glyph>svg{overflow:visible}
+[data-hf=path] .hf-start{fill:var(--hf-fg);transition:fill .18s}
+[data-hf=path] .hf-stop{fill:var(--hf-lime)}
+:where([data-hf-dark],.night) [data-hf=path] .hf-stop,[data-hf=path][data-hf-dark] .hf-stop{fill:#101112}
+html body :is(a,button)[data-hf=back]{gap:.58em;--hf-size:clamp(14px,1.04vw,17px);--hf-height:44px}
+html body [data-hf=back]>.hf-glyph{width:1.27em;height:1.27em;transition:transform .24s var(--hf-ease)}
+html body :is(a,button)[data-hf=video]{gap:.65em}
+html body :is(a,button)[data-hf=video]>.hf-glyph{width:1.94em;height:1.94em;background:var(--hf-fg);color:var(--hf-bg);border-radius:100%;padding:.54em .5em .54em .6em;transition:background .18s,color .18s}
+html body [data-hf=video]>em{font:normal .88em/1.35 Consolas,monospace;letter-spacing:0;color:var(--hf-sub)}
+@media(hover:hover) and (pointer:fine){
+ html body :is(a,button)[data-hf=frame]:not(:disabled):hover{color:#101112}
+ html body :is(a,button)[data-hf=frame]:not(:disabled):hover:before{clip-path:inset(0);opacity:1}
+ html body [data-hf=frame]:not(:disabled):hover>.hf-glyph{inset:4px}
+ html body [data-hf=stack]:hover>.hf-glyph img:first-child{transform:translate(54%,-4%) rotate(17deg)}
+ html body [data-hf=stack]:hover>.hf-glyph img:nth-child(2){transform:translateY(-18%)}
+ html body [data-hf=stack]:hover>.hf-glyph img:last-child{transform:translate(-49%,-4%) rotate(-15deg)}
+ html body [data-hf=back]:hover>.hf-glyph{transform:translateX(-.21em)}
+ html body :is([data-hf=path],[data-hf=video]):hover>.hf-glyph{background-color:var(--hf-lime);color:#101112}
+ [data-hf=path]:hover .hf-start{fill:var(--hf-lime)}
+ [data-hf=path]:hover .hf-stop{fill:#101112}
+}
+html body :is(a,button)[data-hf=frame]:is(:active,:focus-visible){color:#101112}
+html body :is(a,button)[data-hf=frame]:is(:active,:focus-visible):before{clip-path:inset(0);opacity:1}
+html body [data-hf=frame]:is(:active,:focus-visible)>.hf-glyph{inset:4px}
+html body [data-hf=stack]:is(:active,:focus-visible)>.hf-glyph img:first-child{transform:translate(54%,-4%) rotate(17deg)}
+html body [data-hf=stack]:is(:active,:focus-visible)>.hf-glyph img:nth-child(2){transform:translateY(-18%)}
+html body [data-hf=stack]:is(:active,:focus-visible)>.hf-glyph img:last-child{transform:translate(-49%,-4%) rotate(-15deg)}
+html body :is([data-hf=path],[data-hf=video]):is(:active,:focus-visible)>.hf-glyph{background-color:var(--hf-lime);color:#101112}
+[data-hf=path]:is(:active,:focus-visible) .hf-start{fill:var(--hf-lime)}
+[data-hf=path]:is(:active,:focus-visible) .hf-stop{fill:#101112}
+@media(prefers-reduced-motion:reduce){
+ html body [data-hf],html body [data-hf] *,html body [data-hf]::before{animation:none!important;transition:none!important}
+ html body :is(a,button)[data-hf]:active{transform:none}
+}
+

@@ -1,0 +1,124 @@
+/* A/B proofs keep the two real editor links. The moving parts live only over the after image. */
+:where(.rv-home,.rv-modal){--rv-ink:#101112;--rv-lime:#d8ff31;--rv-ease:cubic-bezier(.19,.77,.27,1)}
+.rv-home{--rv-base:#101112;--rv-text:#f8f8f6;--rv-sub:#babdc0;--rv-fill:#26282a;--rv-edge:#515357;--rv-active:#d8ff31;--rv-on:#101112}
+.rv-modal{--rv-base:#f8f8f6;--rv-text:#101112;--rv-sub:#525553;--rv-fill:#e6e8e2;--rv-edge:#b9bcb5;--rv-active:#101112;--rv-on:#d8ff31}
+#system .rv-home .beforeAfter,.rv-modal #new,.rv-modal #old{position:relative;min-width:0}
+#system .rv-home .beforeAfter{overflow:visible;align-self:center}
+#system .rv-home .beforeAfter>img{display:block;width:100%;height:auto;object-fit:contain;min-width:0}
+#system .rv-home .beforeAfter>div{min-height:44px}
+#system .rv-home .handoffText{min-width:0;padding-right:1.2vw}
+#system .rv-home .handoffText h3{margin:.57em 0}
+#system .rv-home .handoffText>p{max-width:27em}
+#system .rv-home .handoffText>a[data-hf]{margin-top:1.25em}
+#system .rv-home .handoffText>em{font:600 clamp(13px,1.03vw,18px)/1.5 Consolas,'Courier New','Microsoft YaHei',monospace}
+#system .rv-home[data-revision-size=wide]{grid-template-columns:minmax(260px,1fr) minmax(0,1.31fr);gap:1vw 6vw}
+#system .rv-home[data-revision-size=wide] .handoffText{grid-area:1/1/3/2}
+#system .rv-home[data-revision-size=wide] .beforeAfter{max-width:clamp(450px,39vw,700px);justify-self:center;grid-column:2}
+#system .rv-home[data-revision-size=wide] .beforeAfter>div{padding:10px 0}
+.rv-sheet,.rv-part,.rv-inside,.rv-type,.rv-point{position:absolute;display:block;pointer-events:none;overflow:hidden;user-select:none}
+.rv-sheet[hidden],.rv-controls [hidden]{display:none!important}
+.rv-sheet{top:0;left:0;width:100%;isolation:isolate}
+.rv-inside,.rv-type,.rv-point{inset:0;height:100%;width:100%;max-height:none;max-width:none}
+.rv-inside{background-repeat:no-repeat}
+.rv-point,.rv-type{display:block;overflow:hidden}
+.rv-type text{font-family:Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif;letter-spacing:0}
+[data-revision-playing=true] .rv-part,[data-revision-playing=true] .rv-inside{will-change:transform}
+.rv-controls{color:var(--rv-text);font-family:Arial,'Microsoft YaHei','PingFang SC',sans-serif;font-size:15px;min-width:0}
+.rv-home .rv-controls{max-width:430px;margin-top:clamp(21px,2.1vw,41px)}
+.rv-controls .rv-steps,.rv-controls .rv-row,.rv-controls .rv-sizes{display:flex;align-items:center;min-width:0}
+.rv-controls .rv-steps{gap:4px}
+.rv-controls .rv-steps button,.rv-controls .rv-sizes button{
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:44px;
+ position:relative;white-space:nowrap;border:0;border-radius:0;margin:0;cursor:pointer;touch-action:manipulation;
+ padding:0 5px;font:600 clamp(13px,1.04vw,17px)/1.25 Arial,'Microsoft YaHei','PingFang SC',sans-serif;
+ color:var(--rv-text);background:transparent;-webkit-tap-highlight-color:transparent;text-decoration:none;box-shadow:none;letter-spacing:0;
+ transition:background .16s var(--rv-ease),color .16s var(--rv-ease),transform .15s var(--rv-ease)
+}
+.rv-controls .rv-steps button[data-rv-step]{flex:1;background:var(--rv-fill)}
+.rv-controls .rv-steps button[data-rv-step][aria-pressed=true]{background:var(--rv-active);color:var(--rv-on)}
+.rv-controls .rv-steps button[data-rv-toggle]{background:none;color:var(--rv-active);box-shadow:inset 0 0 0 1px var(--rv-edge)}
+.rv-controls .rv-steps button i{font:500 .83em/1.2 Consolas,'Courier New',monospace;opacity:.84}
+.rv-controls .rv-steps button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+.rv-controls .rv-row{justify-content:space-between;margin-top:4px;gap:8px}
+.rv-controls .rv-copy{font-size:clamp(13px,1vw,16px);color:var(--rv-sub);white-space:nowrap;line-height:1.45;font-weight:500}
+.rv-controls .rv-sizes{gap:4px}
+.rv-controls .rv-sizes button{font:600 14px/1.2 Consolas,'Courier New',monospace;color:var(--rv-sub)}
+.rv-controls .rv-sizes button:after{content:'';position:absolute;inset:auto 9px 4px 9px;height:2px;background:currentColor;transform:scaleX(0);transition:transform .22s var(--rv-ease)}
+.rv-controls .rv-sizes button[aria-pressed=true]{color:var(--rv-active)}
+.rv-controls .rv-sizes button[aria-pressed=true]:after{transform:scaleX(1)}
+.rv-controls button:focus-visible{outline:2px solid var(--rv-active);outline-offset:3px;z-index:2}
+.rv-controls button:active{transform:scale(.97)}
+.rv-modal .rv-controls{display:flex;align-items:center;gap:24px;justify-content:space-between;margin:0 0 16px}
+.rv-modal .rv-steps{flex:1}
+.rv-modal .rv-row{margin:0;gap:18px}
+.rv-modal #compare{align-items:start;margin-bottom:16px}
+.rv-modal #compare figure{display:flex;align-items:center;flex-direction:column;min-width:0}
+.rv-modal #compare figure>div{width:100%;min-width:0}
+.rv-modal:not([data-revision-size=wide]) #compare{display:flex;justify-content:center;gap:clamp(12px,3vw,34px)}
+.rv-modal:not([data-revision-size=wide]) #compare figure{width:min(46%,200px)}
+.rv-modal[data-revision-size=poster] #compare figure{width:min(46%,262px)}
+.rv-modal .changeInfo{padding:13px 17px;margin-bottom:16px}
+.rv-modal .changeInfo b{font-size:18px}
+.rv-modal #demoTitle{font-size:clamp(28px,2.7vw,40px)}
+.rv-modal #compare figcaption{font-size:14px}
+.rv-modal .inner{padding-block:clamp(18px,2vw,32px)}
+.rv-modal .inner>p{font-size:15px}
+.rv-modal .rv-sizes button[aria-pressed=true]:after{background:#101112}
+@media(hover:hover) and (pointer:fine){
+ .rv-controls .rv-steps button[data-rv-step][aria-pressed=false]:hover,.rv-controls .rv-steps button[data-rv-toggle]:hover{box-shadow:inset 0 0 0 1px var(--rv-active);color:var(--rv-active)}
+ .rv-controls .rv-sizes button:hover{color:var(--rv-active)}
+}
+@media(max-width:1140px){
+ #system .rv-home{grid-template-columns:1.33fr 1fr 1fr}
+ #system .rv-home .handoffText{padding-right:0}
+ .rv-home .rv-steps button i{display:none}
+ .rv-home .rv-row{gap:4px}
+ .rv-home .rv-sizes{gap:0}
+}
+@media(max-width:920px){
+ .rv-modal .rv-controls{display:grid;grid-template-columns:1fr;gap:0;max-width:450px;margin:0 auto 10px}
+ .rv-modal .rv-steps button{font-size:14px}
+ #system .rv-home .handoffText h3{font-size:clamp(24px,3.2vw,29px)}
+ #system .rv-home .handoffText>em{font-size:12px}
+ .rv-home .rv-copy{font-size:12px}
+}
+@media(max-width:740px){
+ #system .rv-home,#system .rv-home[data-revision-size=wide]{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px 12px}
+ #system .rv-home .handoffText,#system .rv-home[data-revision-size=wide] .handoffText{display:flex;flex-direction:column;grid-column:1/-1;grid-row:2;margin:0}
+ #system .rv-home[data-revision-size=wide] .handoffText{grid-row:3}
+ #system .rv-home[data-revision-size=wide] .beforeAfter{grid-column:1/-1;max-width:400px;justify-self:center}
+ #system .rv-home .handoffText h3{font-size:clamp(23px,5.3vw,30px);margin:8px 0 12px}
+ #system .rv-home .handoffText>em{display:none}
+ #system .rv-home .handoffText p{max-width:none;font-size:15px;line-height:1.65}
+ #system .rv-home .handoffText>a[data-hf]{margin-top:17px}
+ #system .rv-home .beforeAfter>div,#system .rv-home[data-revision-size=wide] .beforeAfter>div{display:flex;flex-direction:row;align-items:center;gap:4px;min-height:34px;padding:7px 0 0;line-height:1.38;font-size:14px}
+ #system .rv-home .beforeAfter>div em{font-size:12px}
+ .rv-home .rv-controls{order:-1;width:100%;margin:0 0 5px;max-width:none}
+ .rv-home .rv-copy{font-size:14px}
+ .rv-home .rv-sizes{gap:4px}
+ .rv-controls .rv-steps button[data-rv-step]{font-size:14px}
+ .rv-home .rv-steps button i{display:inline}
+ .rv-modal #compare figcaption{font-size:13px}
+}
+@media(max-width:560px){
+ .rv-modal #compare{gap:10px;margin-top:16px}
+ .rv-modal[data-revision-size=wide] #compare{grid-template-columns:minmax(0,1fr)}
+ .rv-modal:not([data-revision-size=wide]) #compare figure{width:calc((100% - 10px)/2)}
+ .rv-modal #compare figcaption{margin-top:6px}
+ .rv-modal .inner>p{font-size:14px;line-height:1.6}
+ .rv-modal .changeInfo{margin:4px 0 14px;gap:10px 18px;padding:12px}
+ .rv-modal .changeInfo b{font-size:16px;margin-top:2px}
+ .rv-modal .rv-controls{gap:2px}
+ .rv-modal .rv-row{gap:3px}
+ .rv-modal .rv-copy{font-size:13px}
+}
+@media(max-width:386px){
+ #system .rv-home .beforeAfter>div em{display:none}
+ .rv-controls .rv-steps button i{display:none}
+ .rv-controls .rv-steps button[data-rv-step]{font-size:13px}
+ .rv-controls .rv-sizes{gap:0}
+ .rv-modal .rv-sizes button{min-width:44px;padding:0 3px}
+ .rv-home .rv-copy,.rv-modal .rv-copy{font-size:12px}
+}
+[data-revision-motion=false] .rv-controls *,[data-revision-motion=false] .rv-controls *::after,html.mt-editor-static *,html.mt-editor-static *:before,html.mt-editor-static *:after{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.rv-controls *,.rv-controls *::after{transition:none!important;animation:none!important}}

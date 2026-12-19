@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101112">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: file:; connect-src 'none'; img-src 'self' data: blob: file:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline' file:; script-src 'self' file:">
+<title>镜头版式编辑器 · Move the Frame</title>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<svg width="0" height="0" class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol viewBox="0 0 24 24" id="left"><path d="M20 12H4m7 7-7-7 7-7"/></symbol>
+<symbol viewBox="0 0 24 24" id="dl"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol viewBox="0 0 24 24" id="expand"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol viewBox="0 0 24 24" id="undo"><path d="M3 10h11a6 6 0 1 1 0 12H9M9 4l-6 6 6 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="file"><path d="M20 15v5H4v-5m8 0V3m-5 5 5-5 5 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="close"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</defs></svg>
+<header><div class="bar">
+ <a class="back" href="../index.html#system" aria-label="返回项目的组件复用章节"><svg><use href="#left"/></svg><span>返回项目</span></a>
+ <div class="name"><b>Move the Frame</b><i></i><span>版式编辑器</span></div>
+ <button id="example" type="button">看改稿示例 <span>↗</span></button>
+</div></header>
+<main>
+ <div class="work">
+  <div class="previewTop">
+   <div><span class="dot"></span><b id="previewName">预览</b> <small id="geometry"></small></div>
+   <div class="stageTools">
+    <button type="button" id="guides" aria-pressed="false"><span class="tick"></span>安全线</button>
+    <button type="button" class="icon" id="enlarge" aria-label="放大查看"><svg><use href="#expand"/></svg></button>
+   </div>
+  </div>
+  <div class="holder">
+   <div id="board" role="img" aria-label="版式预览"></div>
+  </div>
+  <div class="bottom">
+   <div class="ratios" role="group" aria-label="画幅">
+    <button data-size="wide"><i></i>16:9<span>横版</span></button>
+    <button data-size="poster"><i></i>3:4<span>海报</span></button>
+    <button data-size="story"><i></i>9:16<span>竖屏</span></button>
+   </div>
+   <div id="savedState">本地编辑</div>
+  </div>
+  <div class="feedback" aria-live="polite" id="feedback"></div>
+ </div>
+ <aside aria-label="版式设置">
+  <div class="heading"><h1>镜头与版式</h1><div class="history">
+   <button type="button" id="undoBtn" aria-label="撤销" title="撤销"><svg><use href="#undo"/></svg></button>
+   <button type="button" id="reset">重置</button></div>
+  </div>
+  <fieldset><legend>运镜预设</legend><div class="shotButtons" id="shotButtons"></div></fieldset>
+  <fieldset><legend>画面主体</legend>
+   <div class="materials" role="group" aria-label="主体">
+    <button type="button" data-subject="silver"><span></span>银耳夹</button>
+    <button type="button" data-subject="lamp"><span></span>弧形灯</button>
+    <button type="button" id="pick" data-subject="local"><svg><use href="#file"/></svg><span>选图片</span></button>
+   </div>
+   <input type="file" accept="image/jpeg,image/png,image/webp" hidden id="picFile">
+   <div class="crop">
+    <label>缩放<input aria-label="图片缩放" type="range" id="zoom" min="100" max="250" step="1" value="100"><output id="zoomOut">100%</output></label>
+    <details id="position"><summary>调整位置</summary>
+     <label>水平<input aria-label="图片左右位置" type="range" id="focusX" min="0" max="100"><output id="xOut">50%</output></label>
+     <label>垂直<input aria-label="图片上下位置" type="range" id="focusY" min="0" max="100"><output id="yOut">50%</output></label>
+    </details>
+   </div>
+   <p class="hint">图片在此浏览器处理，不会上传。可拖动画面取景。</p>
+  </fieldset>
+  <fieldset><div class="labelRow"><label for="headline">主标题</label><button type="button" id="defaultCopy">用预设标题</button></div>
+   <textarea id="headline" rows="2" maxlength="480" placeholder="输入一句画面标题" spellcheck="false"></textarea>
+   <div class="metrics" id="metrics" role="status"></div>
+  </fieldset>
+  <fieldset class="finish"><legend>版面色调</legend>
+   <div class="themes"><button type="button" data-theme="ink"><i></i>墨黑</button><button type="button" data-theme="paper"><i></i>纸白</button><button type="button" data-theme="lime"><i></i>酸绿</button></div>
+  </fieldset>
+  <div class="export">
+   <div class="download"><button class="primary" type="button" id="png"><svg><use href="#dl"/></svg>导出 PNG</button><button type="button" id="svg"><svg><use href="#dl"/></svg>分层 SVG</button></div>
+   <div class="projects"><button type="button" id="save">保存 JSON</button><button type="button" id="load">打开 JSON</button></div>
+   <input type="file" accept=".json,application/json" hidden id="jsonFile">
+   <p class="hint" id="saveNote">方案保存到本机，重新打开可继续编辑。</p>
+  </div>
+ </aside>
+</main>
+<footer><span>Higgsfield DoP　/　独立概念设计</span><span>三维预演来自本地制作，未调用平台生成。</span></footer>
+<dialog id="large" aria-labelledby="largeTitle"><div class="modalBar"><strong id="largeTitle">画面预览</strong><button data-close aria-label="关闭预览"><svg><use href="#close"/></svg></button></div><div class="stage" id="stage"></div></dialog>
+<dialog id="demo" aria-labelledby="demoTitle">
+ <div class="modalBar"><span>改稿记录　/　01</span><button data-close aria-label="关闭示例"><svg><use href="#close"/></svg></button></div>
+ <div class="inner"><h2 id="demoTitle">从银耳夹到弧形灯。</h2>
+  <p>保留向左弧移的轨迹与刻度，把银耳夹换成橙色台灯。新标题变长，横版里的字如果照原样放大，末行就会撞上镜头说明。</p>
+  <div id="compare">
+   <figure><div id="old"></div><figcaption>01　原版 · 银耳夹</figcaption></figure>
+   <figure><div id="new"></div><figcaption>02　改稿 · 弧形灯</figcaption></figure>
+  </div>
+  <div class="changeInfo" id="changes"></div>
+  <p>台灯由本地三维模型渲染。弧形灯罩、球形灯泡和底座在三种视角下分别显露边缘、开口与相对位置。</p>
+  <button type="button" class="primary" id="applyDemo">载入改稿，试试竖屏　↗</button>
+ </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="../site/tracks.js"></script>
+<script src="pictures.js"></script>
+<script src="core.js"></script>
+<script src="editor.js"></script>
+</body></html>
